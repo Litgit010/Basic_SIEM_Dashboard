@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Windows Event Log Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="cyber-background">
+    <div class="grid-overlay"></div>
+  </div>
+  
+  <header>
+    <h1>Windows Event Log Dashboard (Real-time)</h1>
+    <div class="controls">
+      <label>Log:
+        <select id="logSelect">
+          <option>System</option>
+          <option>Application</option>
+          <option>Security</option>
+        </select>
+      </label>
+      <label>Limit:
+        <input id="limitInput" type="number" value="200">
+      </label>
+      <label>Event ID:
+        <input id="eventIdInput" type="text" placeholder="e.g., 4624">
+      </label>
+      <label>Source:
+        <input id="sourceInput" type="text" placeholder="e.g., Microsoft-Windows-Security-Auditing">
+      </label>
+      <label>Text:
+        <input id="textInput" type="text" placeholder="Search text...">
+      </label>
+      <button id="refreshBtn">Filter</button>
+      <button id="clearBtn">Clear Filters</button>
+    </div>
+  </header>
+  
+  <main>
+    <div class="dashboard-container">
+      <section class="charts-section">
+        <div class="chart-container">
+          <h3>Event Types Distribution</h3>
+          <canvas id="typePie"></canvas>
+        </div>
+        <div class="chart-container">
+          <h3>Event Timeline</h3>
+          <canvas id="timelineChart"></canvas>
+        </div>
+      </section>
+
+      <section class="logs-section">
+        <div class="table-header">
+          <h3>Event Logs</h3>
+          <div class="table-info" id="tableInfo">Showing 0 events</div>
+        </div>
+        <div class="table-container">
+          <table id="logTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Source</th>
+                <th>Event ID</th>
+                <th>Type</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="5" class="no-data">Loading event data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  
+  <div class="connection-status" id="connectionStatus">
+    <span class="status-indicator"></span>
+    Connecting to server...
+  </div>
+  
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
